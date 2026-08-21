@@ -25,6 +25,15 @@ export const metadata: Metadata = {
     template: `%s · ${brand.name}`,
   },
   description: brand.tagline,
+  openGraph: {
+    title: `${brand.name} — Exclusive verified leads`,
+    description: brand.tagline,
+    images: [{ url: "/og.png", width: 1536, height: 1024, alt: "Meridian" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.png"],
+  },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
