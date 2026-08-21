@@ -3,15 +3,11 @@ import { ArrowRight, BadgeCheck, Clock3, ShieldCheck } from "lucide-react"
 import { LiveDesk } from "@/components/live-desk"
 import { VerticalCard } from "@/components/vertical-card"
 import { Button } from "@/components/ui/button"
-import {
-  brand,
-  formatUsd,
-  testimonials,
-  trustMarks,
-  verticals,
-} from "@/lib/data"
+import { getBrand } from "@/lib/brand"
+import { formatUsd, testimonials, trustMarks, verticals } from "@/lib/data"
 
-export default function HomePage() {
+export default async function HomePage() {
+  const brand = await getBrand()
   return (
     <div>
       <section className="relative overflow-hidden">
@@ -24,7 +20,7 @@ export default function HomePage() {
               <span className="italic text-navy/80"> Leads, exclusive.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-              {brand.tagline} Meridian is the desk for buyers who will not share a
+              {brand.tagline} {brand.name} is the desk for buyers who will not share a
               high-intent call with four other shops.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -167,7 +163,9 @@ export default function HomePage() {
               key={item.name}
               className="rounded-2xl border border-border bg-card p-6"
             >
-              <p className="font-display text-2xl leading-snug">“{item.quote}”</p>
+              <p className="font-display text-2xl leading-snug">
+                “{item.quote.replaceAll("{name}", brand.name)}”
+              </p>
               <footer className="mt-6 text-sm">
                 <p className="font-medium">{item.name}</p>
                 <p className="text-muted-foreground">{item.role}</p>

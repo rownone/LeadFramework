@@ -1,5 +1,7 @@
+"use client"
+
+import { useBrand } from "@/components/brand-provider"
 import { cn } from "@/lib/utils"
-import { brand } from "@/lib/data"
 
 export function Logo({
   className,
@@ -8,6 +10,8 @@ export function Logo({
   className?: string
   inverted?: boolean
 }) {
+  const { name } = useBrand()
+
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
@@ -38,7 +42,7 @@ export function Logo({
           inverted ? "text-paper" : "text-navy",
         )}
       >
-        {brand.name}
+        {name}
       </span>
     </span>
   )

@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { useBrand } from "@/components/brand-provider"
 import { cn } from "@/lib/utils"
 
 const links = [
@@ -22,11 +23,12 @@ const links = [
 
 export function SiteHeader() {
   const pathname = usePathname()
+  const { name } = useBrand()
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-paper/85 backdrop-blur-md">
       <div className="page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Meridian home">
+        <Link href="/" aria-label={`${name} home`}>
           <Logo />
         </Link>
         <nav className="hidden items-center gap-7 md:flex">

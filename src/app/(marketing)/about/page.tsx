@@ -1,19 +1,25 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { getBrand } from "@/lib/brand"
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "How Meridian sources, scores, and delivers exclusive leads.",
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getBrand()
+  return {
+    title: "About",
+    description: `How ${brand.name} sources, scores, and delivers exclusive leads.`,
+  }
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const brand = await getBrand()
+
   return (
     <div className="page max-w-3xl py-16">
       <p className="kicker">About</p>
       <h1 className="mt-2 text-5xl sm:text-6xl">A lead house, not a list shop.</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-        Meridian is a framework for professional lead desks. We publish filters,
+        {brand.name} is a framework for professional lead desks. We publish filters,
         sell exclusive-first, and attach consent certificates to every record.
         If a ping cannot be verified, it does not hit your bill.
       </p>

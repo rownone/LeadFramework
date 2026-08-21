@@ -1,6 +1,4 @@
 export const brand = {
-  name: "Meridian",
-  legal: "Meridian Leads",
   product: "Lead Framework",
   tagline: "Exclusive, verified leads — delivered while intent is still hot.",
 }
@@ -347,7 +345,7 @@ export const leads: Lead[] = [
 export const testimonials = [
   {
     quote:
-      "We stopped buying shared garbage. Exclusive Meridian home leads close at 2.4× our previous vendor.",
+      "We stopped buying shared garbage. Exclusive {name} home leads close at 2.4× our previous vendor.",
     name: "Claire Dutton",
     role: "VP, Gulf Coast Insurance",
   },

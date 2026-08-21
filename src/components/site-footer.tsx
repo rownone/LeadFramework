@@ -1,6 +1,8 @@
+"use client"
+
 import Link from "next/link"
+import { useBrand } from "@/components/brand-provider"
 import { Logo } from "@/components/logo"
-import { brand } from "@/lib/data"
 
 const columns = [
   {
@@ -31,6 +33,8 @@ const columns = [
 ]
 
 export function SiteFooter() {
+  const brand = useBrand()
+
   return (
     <footer className="mt-auto border-t border-border bg-navy text-paper">
       <div className="page grid gap-10 py-14 md:grid-cols-4">

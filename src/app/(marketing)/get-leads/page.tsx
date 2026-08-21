@@ -1,9 +1,13 @@
 import type { Metadata } from "next"
 import { IntakeForm } from "@/components/intake-form"
+import { getBrand } from "@/lib/brand"
 
-export const metadata: Metadata = {
-  title: "Get exclusive leads",
-  description: "Request exclusive or shared volume from the Meridian desk.",
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getBrand()
+  return {
+    title: "Get exclusive leads",
+    description: `Request exclusive or shared volume from the ${brand.name} desk.`,
+  }
 }
 
 export default function GetLeadsPage() {
